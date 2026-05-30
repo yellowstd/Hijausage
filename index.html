@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="id">
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+/>
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Wedding Invitation</title>
+
+  <!-- FONT -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<style>
+  *{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+}
+html,
+body{
+  overflow-x:hidden;
+}
+/* =========================
+   COVER
+========================= */
+
+.cover{
+  position:fixed;
+
+  inset:0;
+
+  width:100%;
+
+  height:100vh;
+
+  overflow:hidden;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background:#f7f7f2;
+
+  transition:1s ease;
+
+  z-index:9999;
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+
+.background{
+  position:absolute;
+
+  inset:0;
+
+  background:
+  url('bg.jpg')
+  center/cover no-repeat;
+
+  z-index:1;
+  animation:
+zoomBg 18s ease-in-out infinite alternate;
+}
+@keyframes zoomBg{
+
+  from{
+    transform:scale(1);
+  }
+
+  to{
+    transform:scale(1.08);
+  }
+
+}
+/* =========================
+   FLOWER TOP
+========================= */
+
+.flower-top{
+  position:absolute;
+
+  top:-50px;
+  right:-80px;
+
+  width:500px;
+  height:500px;
+
+  background:
+  url('flower-top.png')
+  center/contain no-repeat;
+
+  z-index:3;
+  animation:
+floatTop 6s ease-in-out infinite;
+}
+@keyframes floatTop{
+
+  0%,100%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(15px);
+  }
+
+}
+
+@keyframes floatBottom{
+
+  0%,100%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-15px);
+  }
+
+}
+/* =========================
+   FLOWER BOTTOM
+========================= */
+
+.flower-bottom{
+  position:absolute;
+
+  bottom:-80px;
+  left:-80px;
+
+  width:500px;
+  height:500px;
+
+  background:
+  url('flower-bottom.png')
+  center/contain no-repeat;
+
+  z-index:3;
+  animation:
+floatBottom 7s ease-in-out infinite;
+}
+
+/* =========================
+   FRAME
+========================= */
+
+.frame{
+  position:absolute;
+
+  width:90%;
+  max-width:650px;
+
+  height:90vh;
+
+  background:
+  url('frame.png')
+  center/contain no-repeat;
+
+  z-index:4;
+  filter:
+drop-shadow(0 10px 30px rgba(0,0,0,0.08));
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+.content{
+  position:relative;
+
+  z-index:10;
+
+  width:100%;
+  max-width:400px;
+
+  text-align:center;
+  padding:40px 30px;
+
+border-radius:30px;
+
+background:
+rgba(255,255,255,0.12);
+
+backdrop-filter:blur(10px);
+}
+
+/* MINI TEXT */
+
+.mini-text{
+  font-size:12px;
+
+  letter-spacing:5px;
+
+  color:#5f6d63;
+}
+
+/* TITLE */
+
+h1{
+  font-family:
+  'Great Vibes',
+  cursive;
+
+  font-size:72px;
+
+  line-height:1.1;
+
+  color:#2f4f3f;
+
+  margin:20px 0;
+  text-shadow:
+0 4px 15px rgba(0,0,0,0.08);
+}
+
+h1 span{
+  font-size:50px;
+}
+
+/* DATE */
+
+.date{
+  letter-spacing:3px;
+
+  color:#5f6d63;
+
+  margin-bottom:30px;
+}
+
+/* BUTTON */
+
+button{
+  border:none;
+
+  padding:15px 38px;
+
+  border-radius:60px;
+
+  background:
+  linear-gradient(
+    135deg,
+    #5f7a6d,
+    #3f564a
+  );
+
+  color:#fff;
+
+  font-size:15px;
+
+  cursor:pointer;
+
+  transition:0.4s;
+
+  box-shadow:
+  0 10px 25px rgba(0,0,0,0.15);
+}
+
+button:hover{
+
+  transform:
+  translateY(-4px)
+  scale(1.03);
+
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+  h1{
+    font-size:54px;
+  }
+
+  .flower-top,
+  .flower-bottom{
+    width:320px;
+    height:320px;
+  }
+
+}
+  
+  /* =========================
+   MAIN CONTENT
+========================= */
+.main-content{
+  opacity:0;
+
+  transition:1s ease;
+
+  pointer-events:none;
+}
+
+.show-content{
+  opacity:1;
+
+  pointer-events:auto;
+  position:relative;
+
+z-index:1;
+}
+
+/* =========================
+   HIDE COVER
+========================= */
+
+.hide-cover{
+  opacity:0;
+
+  visibility:hidden;
+
+  pointer-events:none;
+
+  transform:scale(1.1);
+
+  transition:1s ease;
+}
+
+/* =========================
+   PRAYER
+========================= */
+
+.prayer{
+  padding:100px 25px;
+
+  text-align:center;
+
+  background:#fff;
+}
+
+.arabic{
+  font-size:34px;
+
+  color:#3f564a;
+
+  line-height:2;
+
+  margin-bottom:20px;
+}
+
+.prayer-text{
+  max-width:650px;
+
+  margin:auto;
+
+  line-height:1.9;
+
+  color:#666;
+}
+
+/* =========================
+   COUPLE
+========================= */
+
+.couple{
+  position:relative;
+
+  overflow:hidden;
+
+  padding:120px 20px;
+
+  text-align:center;
+
+  background:
+  linear-gradient(
+    to bottom,
+    #ffffff,
+    #f8f8f4
+  );
+}
+
+/* OVAL */
+
+.couple-oval{
+  position:absolute;
+
+  width:900px;
+  height:900px;
+
+  left:50%;
+  top:50%;
+
+  transform:
+  translate(-50%,-50%);
+
+  border-radius:50%;
+
+  background:
+  rgba(95,122,109,0.05);
+
+  z-index:1;
+}
+
+/* WRAPPER */
+
+.couple-wrapper{
+  position:relative;
+
+  z-index:2;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  gap:50px;
+
+  flex-wrap:wrap;
+}
+
+/* PERSON */
+
+.person{
+  max-width:320px;
+}
+
+/* FOTO */
+
+.person-image{
+  width:240px;
+  height:240px;
+
+  margin:auto auto 25px;
+
+  overflow:hidden;
+
+  border-radius:50%;
+
+  border:8px solid #f3f3ee;
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,.08);
+}
+
+.person-image img{
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+}
+
+/* NAMA */
+
+.person h3{
+  font-family:
+  'Great Vibes',
+  cursive;
+
+  font-size:46px;
+
+  color:#3f564a;
+
+  margin-bottom:15px;
+}
+
+.person p{
+  color:#666;
+
+  line-height:1.8;
+}
+
+/* ORNAMENT */
+
+.couple-center img{
+  width:130px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+  .couple-oval{
+    width:500px;
+    height:500px;
+  }
+
+  .couple-center{
+    width:100%;
+  }
+
+  .couple-center img{
+    width:90px;
+  }
+
+  .person-image{
+    width:200px;
+    height:200px;
+  }
+
+}
+/* =========================
+   COUPLE
+========================= */
+
+.couple{
+  position:relative;
+
+  padding:100px 25px;
+
+  text-align:center;
+
+  background:
+  linear-gradient(
+    to bottom,
+    #ffffff,
+    #f8f8f4
+  );
+}
+
+.person{
+  max-width:350px;
+
+  margin:auto;
+}
+
+.person-image{
+  width:220px;
+  height:220px;
+
+  margin:auto auto 25px;
+
+  border-radius:50%;
+
+  overflow:hidden;
+
+  border:
+  8px solid #f4f4ef;
+
+  box-shadow:
+  0 15px 35px rgba(0,0,0,.08);
+}
+
+.person-image img{
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+}
+.person h3{
+  font-family:
+  'Great Vibes',
+  cursive;
+
+  font-size:52px;
+
+  color:#3f564a;
+
+  margin-bottom:15px;
+}
+
+.person p{
+  line-height:1.9;
+
+  color:#666;
+}
+.person h3{
+  font-family:
+  'Great Vibes',
+  cursive;
+
+  font-size:52px;
+
+  color:#3f564a;
+
+  margin-bottom:15px;
+}
+
+.person p{
+  line-height:1.9;
+
+  color:#666;
+}
+.couple-divider img{
+  width:120px;
+}
+.couple::before{
+  content:"";
+
+  position:absolute;
+
+  width:450px;
+  height:450px;
+
+  top:-120px;
+  right:-150px;
+
+  border-radius:50%;
+
+  background:
+  rgba(95,122,109,.05);
+}
+
+.couple::after{
+  content:"";
+
+  position:absolute;
+
+  width:350px;
+  height:350px;
+
+  bottom:-100px;
+  left:-100px;
+
+  border-radius:50%;
+
+  background:
+  rgba(184,155,114,.05);
+}
+/* =========================
+   EVENT
+========================= */
+
+.event{
+  position:relative;
+
+  padding:100px 20px;
+
+  text-align:center;
+
+  background:
+  linear-gradient(
+    to bottom,
+    #f8f8f4,
+    #ffffff
+  );
+}
+
+/* WRAPPER */
+
+.event-wrapper{
+  display:flex;
+
+  justify-content:center;
+
+  gap:35px;
+
+  flex-wrap:wrap;
+
+  margin-top:60px;
+}
+
+/* CARD */
+
+.event-card{
+  width:100%;
+  max-width:340px;
+
+  padding:40px 30px;
+
+  border-radius:35px;
+
+  background:
+  rgba(255,255,255,0.75);
+
+  backdrop-filter:blur(10px);
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,0.06);
+
+  transition:0.4s;
+}
+
+.event-card:hover{
+  transform:
+  translateY(-8px);
+}
+
+/* ICON */
+
+.event-icon{
+  width:90px;
+  height:90px;
+
+  margin:auto auto 25px;
+
+  border-radius:50%;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background:
+  linear-gradient(
+    135deg,
+    #f8f4ec,
+    #ffffff
+  );
+
+  color:#b89b72;
+
+  font-size:34px;
+
+  box-shadow:
+  0 10px 25px rgba(0,0,0,0.06);
+}
+
+/* TITLE */
+
+.event-card h3{
+  font-family:
+  'Great Vibes',
+  cursive;
+
+  font-size:42px;
+
+  color:#3f564a;
+
+  margin-bottom:20px;
+}
+
+/* TEXT */
+
+.event-card p{
+  line-height:1.9;
+
+  color:#666;
+
+  margin-bottom:10px;
+}
+
+/* =========================
+   COUNTDOWN
+========================= */
+
+.countdown{
+  position:relative;
+
+  padding:100px 20px;
+
+  text-align:center;
+
+  background:
+  linear-gradient(
+    to bottom,
+    #ffffff,
+    #f8f8f4
+  );
+}
+
+/* WRAPPER */
+
+.countdown-wrapper{
+  display:flex;
+
+  justify-content:center;
+
+  gap:20px;
+
+  flex-wrap:wrap;
+
+  margin-top:60px;
+}
+
+/* BOX */
+
+.count-box{
+  width:140px;
+
+  padding:35px 20px;
+
+  border-radius:30px;
+
+  background:
+  rgba(255,255,255,0.75);
+
+  backdrop-filter:blur(10px);
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,0.06);
+
+  transition:0.4s;
+}
+
+.count-box:hover{
+  transform:
+  translateY(-8px);
+}
+
+/* NUMBER */
+
+.count-box h3{
+  font-size:52px;
+
+  color:#5f7a6d;
+
+  margin-bottom:10px;
+}
+
+/* TEXT */
+
+.count-box span{
+  color:#777;
+
+  letter-spacing:2px;
+
+  font-size:14px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+  .count-box{
+    width:140px;
+  }
+
+  .count-box h3{
+    font-size:42px;
+  }
+
+}
+
+/* =========================
+   STORY
+========================= */
+
+.story{
+  position:relative;
+
+  padding:100px 20px;
+
+  background:
+  linear-gradient(
+    to bottom,
+    #f8f8f4,
+    #ffffff
+  );
+
+  text-align:center;
+}
+
+/* WRAPPER */
+
+.story-wrapper{
+  max-width:1100px;
+
+  margin:60px auto 0;
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:40px;
+}
+
+/* CARD */
+
+.story-card{
+  display:flex;
+
+  align-items:center;
+
+  gap:40px;
+
+  padding:30px;
+
+  border-radius:35px;
+
+  background:
+  rgba(255,255,255,0.75);
+
+  backdrop-filter:blur(10px);
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,0.06);
+
+  transition:0.4s;
+}
+
+.story-card:hover{
+  transform:
+  translateY(-8px);
+}
+
+/* REVERSE */
+
+.reverse{
+  flex-direction:row-reverse;
+}
+
+/* IMAGE */
+
+.story-image{
+  flex:1;
+}
+
+.story-image img{
+  width:100%;
+
+  height:350px;
+
+  object-fit:cover;
+
+  border-radius:30px;
+}
+
+/* CONTENT */
+
+.story-content{
+  flex:1;
+
+  text-align:left;
+}
+
+/* YEAR */
+
+.story-year{
+  display:inline-block;
+
+  padding:10px 24px;
+
+  border-radius:50px;
+
+  background:#5f7a6d;
+
+  color:#fff;
+
+  font-size:14px;
+
+  margin-bottom:20px;
+}
+
+/* TITLE */
+
+.story-content h3{
+  font-family:
+  'Great Vibes',
+  cursive;
+
+  font-size:42px;
+
+  color:#3f564a;
+
+  margin-bottom:20px;
+}
+
+/* TEXT */
+
+.story-content p{
+  line-height:1.9;
+
+  color:#666;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+  .story-card,
+  .reverse{
+    flex-direction:column;
+  }
+
+  .story-content{
+    text-align:center;
+  }
+
+  .story-image img{
+    height:260px;
+  }
+
+}
+
+/* =========================
+   GALLERY
+========================= */
+
+.gallery{
+  position:relative;
+
+  padding:100px 20px;
+
+  text-align:center;
+
+  background:
+  linear-gradient(
+    to bottom,
+    #ffffff,
+    #f8f8f4
+  );
+}
+
+/* WRAPPER */
+
+.gallery-wrapper{
+  column-count:3;
+
+  column-gap:20px;
+
+  margin-top:60px;
+}
+
+/* ITEM */
+
+.gallery-item{
+  position:relative;
+
+  overflow:hidden;
+
+  border-radius:30px;
+
+  margin-bottom:20px;
+
+  break-inside:avoid;
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,0.06);
+}
+
+/* IMAGE */
+
+.gallery-item img{
+  width:100%;
+
+  display:block;
+
+  transition:0.5s ease;
+}
+
+/* HOVER */
+
+.gallery-item:hover img{
+
+  transform:
+  scale(1.08);
+
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+  .gallery-wrapper{
+    column-count:2;
+  }
+
+}
+
+@media(max-width:500px){
+
+  .gallery-wrapper{
+    column-count:1;
+  }
+
+}
+
+/* =========================
+   RSVP
+========================= */
+
+.rsvp{
+  position:relative;
+
+  padding:100px 20px;
+
+  text-align:center;
+
+  background:
+  linear-gradient(
+    to bottom,
+    #f8f8f4,
+    #ffffff
+  );
+}
+
+/* BOX */
+
+.rsvp-box{
+  width:100%;
+  max-width:650px;
+
+  margin:60px auto 0;
+
+  padding:45px 35px;
+
+  border-radius:35px;
+
+  background:
+  rgba(255,255,255,0.75);
+
+  backdrop-filter:blur(10px);
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,0.06);
+}
+
+/* INPUT */
+
+.rsvp-box input,
+.rsvp-box select,
+.rsvp-box textarea{
+  width:100%;
+
+  padding:18px 20px;
+
+  margin-bottom:20px;
+
+  border:none;
+
+  border-radius:20px;
+
+  background:#f8f8f4;
+
+  font-family:'Poppins',sans-serif;
+
+  font-size:14px;
+
+  outline:none;
+}
+
+/* TEXTAREA */
+
+.rsvp-box textarea{
+  height:140px;
+
+  resize:none;
+}
+/* =========================
+   GIFT
+========================= */
+
+.gift{
+  position:relative;
+
+  padding:100px 20px;
+
+  text-align:center;
+
+  background:
+  linear-gradient(
+    to bottom,
+    #ffffff,
+    #f8f8f4
+  );
+}
+
+/* DESCRIPTION */
+
+.gift-desc{
+  max-width:600px;
+
+  margin:auto;
+
+  line-height:1.8;
+
+  color:#666;
+}
+
+/* WRAPPER */
+
+.gift-wrapper{
+  display:flex;
+
+  justify-content:center;
+
+  gap:35px;
+
+  flex-wrap:wrap;
+
+  margin-top:60px;
+}
+
+/* CARD */
+
+.gift-card{
+  width:100%;
+  max-width:340px;
+
+  padding:40px 30px;
+
+  border-radius:35px;
+
+  background:
+  rgba(255,255,255,0.75);
+
+  backdrop-filter:blur(10px);
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,0.06);
+
+  transition:0.4s;
+}
+
+.gift-card:hover{
+  transform:
+  translateY(-8px);
+}
+
+/* ICON */
+
+.bank-icon{
+  width:90px;
+  height:90px;
+
+  margin:auto auto 25px;
+
+  border-radius:50%;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background:
+  linear-gradient(
+    135deg,
+    #f8f4ec,
+    #ffffff
+  );
+
+  color:#b89b72;
+
+  font-size:34px;
+
+  box-shadow:
+  0 10px 25px rgba(0,0,0,0.06);
+}
+
+/* TITLE */
+
+.gift-card h3{
+  font-family:
+  'Great Vibes',
+  cursive;
+
+  font-size:42px;
+
+  color:#3f564a;
+
+  margin-bottom:15px;
+}
+
+/* NUMBER */
+
+.gift-card p{
+  font-size:24px;
+
+  letter-spacing:2px;
+
+  color:#5f7a6d;
+
+  margin-bottom:10px;
+}
+
+/* SMALL */
+
+.gift-card small{
+  display:block;
+
+  margin-bottom:25px;
+
+  color:#777;
+}
+
+/* QRIS */
+
+.qris-box{
+  margin-top:60px;
+}
+
+.qris-box img{
+  width:100%;
+  max-width:280px;
+
+  border-radius:25px;
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* =========================
+   MAPS
+========================= */
+
+.maps{
+  position:relative;
+
+  padding:100px 20px;
+
+  text-align:center;
+
+  background:
+  linear-gradient(
+    to bottom,
+    #f8f8f4,
+    #ffffff
+  );
+}
+
+/* MAP BOX */
+
+.maps-box{
+  width:100%;
+
+  max-width:900px;
+
+  margin:60px auto 35px;
+
+  border-radius:35px;
+
+  overflow:hidden;
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* IFRAME */
+
+.maps-box iframe{
+  width:100%;
+
+  height:450px;
+
+  border:none;
+}
+
+/* =========================
+   CLOSING
+========================= */
+
+.closing{
+  position:relative;
+
+  padding:140px 20px;
+
+  text-align:center;
+
+  background:
+  linear-gradient(
+    to bottom,
+    #ffffff,
+    #f8f8f4
+  );
+}
+
+.closing-content{
+  max-width:700px;
+
+  margin:auto;
+}
+
+/* TEXT */
+
+.closing-text{
+  line-height:2;
+
+  color:#666;
+
+  margin-bottom:40px;
+}
+
+/* NAME */
+
+.closing h3{
+  font-family:
+  'Great Vibes',
+  cursive;
+
+  font-size:56px;
+
+  color:#3f564a;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+  padding:30px 20px;
+
+  text-align:center;
+
+  background:#5f7a6d;
+
+  color:#fff;
+}
+
+/* =========================
+   MUSIC BUTTON
+========================= */
+
+.music-button{
+  position:fixed;
+
+  right:25px;
+  bottom:25px;
+
+  width:60px;
+  height:60px;
+
+  border-radius:50%;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background:
+  linear-gradient(
+    135deg,
+    #5f7a6d,
+    #3f564a
+  );
+
+  color:#fff;
+
+  font-size:20px;
+
+  cursor:pointer;
+
+  z-index:999;
+
+  box-shadow:
+  0 10px 25px rgba(0,0,0,0.2);
+
+  animation:
+  rotateMusic 4s linear infinite;
+}
+
+/* ANIMATION */
+
+@keyframes rotateMusic{
+
+  from{
+    transform:rotate(0deg);
+  }
+
+  to{
+    transform:rotate(360deg);
+  }
+
+}
+
+/* =========================
+   REVEAL
+========================= */
+
+.reveal{
+  opacity:0;
+
+  transition:
+  0.8s ease;
+
+  will-change:
+  transform,
+  opacity;
+}
+
+.reveal-up{
+  transform:
+  translateY(60px);
+}
+
+.reveal-left{
+  transform:
+  translateX(-20px);
+}
+
+.reveal-right{
+  transform:
+  translateX(20px);
+}
+
+.reveal.active{
+  opacity:1;
+
+  transform:
+  translate(0);
+}
+.reveal-zoom{
+  transform:scale(.85);
+}
+
+.reveal-blur{
+  transform:translateY(40px);
+  filter:blur(10px);
+}
+
+.reveal.active{
+  opacity:1;
+  transform:none;
+  filter:blur(0);
+}
+</style>
+<body>
+
+  <section class="cover">
+
+    <!-- BACKGROUND -->
+    <div class="background"></div>
+
+    <!-- FLOWER TOP -->
+    <div class="flower-top"></div>
+
+    <!-- FLOWER BOTTOM -->
+    <div class="flower-bottom"></div>
+
+    <!-- FRAME -->
+    <div class="frame"></div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <p class="mini-text">
+        THE WEDDING OF
+      </p>
+
+      <h1>
+        Diana
+        <span>&</span>
+        Rizky
+      </h1>
+
+      <p class="date">
+        20 • 12 • 2026
+      </p>
+
+      <button id="openInvitation">
+  Buka Undangan
+</button>
+
+    </div>
+
+  </section>
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+<!-- PRAYER -->
+
+<section class="prayer">
+
+  <p class="arabic reveal reveal-up">
+    بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
+  </p>
+
+  <p class="prayer-text reveal reveal-up">
+    Dengan memohon rahmat dan ridho Allah SWT,
+    kami bermaksud menyelenggarakan
+    pernikahan kami.
+  </p>
+
+</section>
+
+<!-- COUPLE -->
+
+<section class="couple">
+
+  <p class="section-mini reveal reveal-up">
+    THE BRIDE & GROOM
+  </p>
+
+  <h2 class="section-title reveal reveal-up">
+    Bride & Groom
+  </h2>
+
+  <!-- BRIDE -->
+
+  <div class="person reveal reveal-up">
+
+    <div class="person-image">
+      <img src="bride.jpg" alt="">
+    </div>
+
+    <h3>
+      Diana Putri
+    </h3>
+
+    <p>
+      Putri Pertama dari
+      <br>
+      Bapak Ahmad & Ibu Siti
+    </p>
+
+  </div>
+
+  <!-- ORNAMENT -->
+
+ <div class="couple-divider">
+
+  <img
+    src="ornament-middle.png"
+    alt=""
+  >
+
+</div>
+
+  <!-- GROOM -->
+
+  <div class="person reveal reveal-up">
+
+    <div class="person-image">
+      <img src="groom.jpg" alt="">
+    </div>
+
+    <h3>
+      Rizky Pratama
+    </h3>
+
+    <p>
+      Putra Pertama dari
+      <br>
+      Bapak Hasan & Ibu Lina
+    </p>
+
+  </div>
+
+</section>
+
+<!-- EVENT -->
+
+<section class="event">
+
+  <p class="section-mini reveal reveal-up">
+    SAVE THE DATE
+  </p>
+
+  <h2 class="section-title reveal reveal-up">
+    Wedding Event
+  </h2>
+
+  <div class="event-wrapper reveal reveal-up">
+
+    <!-- AKAD -->
+
+    <div class="event-card reveal reveal-up">
+
+      <div class="event-icon reveal reveal-right">
+  <i class="fa-solid fa-ring"></i>
+</div>
+
+      <h3>
+        Akad Nikah
+      </h3>
+
+      <p>
+        Minggu,
+        20 Desember 2026
+      </p>
+
+      <p>
+        08.00 WIB
+      </p>
+
+      <p>
+        Ballroom Hotel Bahagia
+        <br>
+        Jakarta Selatan
+      </p>
+
+    </div>
+
+    <!-- RESEPSI -->
+
+    <div class="event-card reveal reveal-up">
+
+      <div class="event-icon reveal reveal-right">
+  <i class="fa-solid fa-dove"></i>
+</div>
+
+      <h3>
+        Resepsi
+      </h3>
+
+      <p>
+        Minggu,
+        20 Desember 2026
+      </p>
+
+      <p>
+        11.00 WIB
+      </p>
+
+      <p>
+        Ballroom Hotel Bahagia
+        <br>
+        Jakarta Selatan
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- COUNTDOWN -->
+
+<section class="countdown reveal reveal-zoom">
+
+  <p class="section-mini reveal reveal-up">
+    MENUJU HARI BAHAGIA
+  </p>
+
+  <h2 class="section-title reveal reveal-blur">
+    Wedding Countdown
+  </h2>
+
+  <div class="countdown-wrapper">
+
+    <div class="count-box reveal reveal-up">
+      <h3 id="days">00</h3>
+      <span>Hari</span>
+    </div>
+
+    <div class="count-box reveal reveal-righl">
+      <h3 id="hours">00</h3>
+      <span>Jam</span>
+    </div>
+
+    <div class="count-box reveal reveal-left">
+      <h3 id="minutes">00</h3>
+      <span>Menit</span>
+    </div>
+
+    <div class="count-box reveal reveal-right">
+      <h3 id="seconds">00</h3>
+      <span>Detik</span>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- LOVE STORY -->
+
+<section class="story reveal reveal-zoom">
+
+  <p class="section-mini reveal reveal-up">
+    OUR JOURNEY
+  </p>
+
+  <h2 class="section-title reveal reveal-blur">
+    Love Story
+  </h2>
+
+  <div class="story-wrapper">
+
+    <!-- STORY 1 -->
+
+    <div class="story-card reveal reveal-right">
+
+      <div class="story-image reveal reveal-up">
+        <img src="story1.jpg" alt="">
+      </div>
+
+      <div class="story-content reveal reveal-up">
+
+        <div class="story-year reveal reveal-up">
+          2021
+        </div>
+
+        <h3>
+          Pertama Bertemu
+        </h3>
+
+        <p>
+          Tidak ada yang kebetulan di dunia ini.
+          Semua sudah tersusun rapi oleh sang maha kuasa.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- STORY 2 -->
+
+    <div class="story-card reveal reveal-up">
+
+      <div class="story-image reveal reveal-up">
+        <img src="story2.jpg" alt="">
+      </div>
+
+      <div class="story-content reveal reveal-up">
+
+        <div class="story-year reveal reveal-up">
+          2023
+        </div>
+
+        <h3>
+          Menjalin Hubungan
+        </h3>
+
+        <p>
+          Seiring berjalannya waktu,
+          kami semakin dekat dan saling memahami.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- STORY 3 -->
+
+    <div class="story-card reveal reveal-up">
+
+      <div class="story-image reveal reveal-up">
+        <img src="story3.jpg" alt="">
+      </div>
+
+      <div class="story-content reveal reveal-up">
+
+        <div class="story-year reveal reveal-up">
+          2026
+        </div>
+
+        <h3>
+          Menikah
+        </h3>
+
+        <p>
+          Dengan restu kedua orang tua,
+          kami memutuskan untuk mengikat janji suci pernikahan.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section class="gallery reveal reveal-zoom">
+
+  <p class="section-mini reveal reveal-up">
+    OUR MOMENT
+  </p>
+
+  <h2 class="section-title reveal reveal-blur">
+    Wedding Gallery
+  </h2>
+
+  <div class="gallery-wrapper reveal reveal-up">
+
+    <div class="gallery-item reveal reveal-right">
+      <img src="gallery1.jpg" alt="">
+    </div>
+
+    <div class="gallery-item reveal reveal-left">
+      <img src="gallery2.jpg" alt="">
+    </div>
+
+    <div class="gallery-item reveal reveal-right">
+      <img src="gallery3.jpg" alt="">
+    </div>
+
+    <div class="gallery-item reveal reveal-left">
+      <img src="gallery4.jpg" alt="">
+    </div>
+
+    <div class="gallery-item reveal reveal-right">
+      <img src="gallery5.jpg" alt="">
+    </div>
+
+    <div class="gallery-item reveal reveal-left">
+      <img src="gallery6.jpg" alt="">
+    </div>
+
+  </div>
+
+</section>
+
+<!-- RSVP -->
+
+<section class="rsvp reveal reveal-zoom">
+
+  <p class="section-mini reveal reveal-up">
+    KONFIRMASI KEHADIRAN
+  </p>
+
+  <h2 class="section-title reveal reveal-up">
+    RSVP & Wishes
+  </h2>
+
+  <div class="rsvp-box reveal reveal-up">
+
+    <input
+      type="text"
+      placeholder="Nama Anda"
+    >
+
+    <select>
+      <option>
+        Konfirmasi Kehadiran
+      </option>
+
+      <option>
+        Hadir
+      </option>
+
+      <option>
+        Tidak Hadir
+      </option>
+    </select>
+
+    <textarea
+      placeholder="Tulis ucapan dan doa..."
+    ></textarea>
+
+    <button>
+      Kirim Ucapan
+    </button>
+
+  </div>
+
+</section>
+
+<!-- GIFT -->
+
+<section class="gift reveal reveal-zoom">
+
+  <p class="section-mini reveal reveal-up">
+    WEDDING GIFT
+  </p>
+
+  <h2 class="section-title">
+    Amplop Digital
+  </h2>
+
+  <p class="gift-desc">
+    Doa restu Anda merupakan karunia
+    yang sangat berarti bagi kami.
+  </p>
+
+  <div class="gift-wrapper">
+
+    <!-- CARD 1 -->
+
+    <div class="gift-card reveal reveal-up">
+
+      <div class="bank-icon reveal reveal-up">
+        <i class="fa-solid fa-building-columns"></i>
+      </div>
+
+      <h3>
+        Bank Bca
+      </h3>
+
+      <p id="rekening1">
+        1234567890
+      </p>
+
+      <small>
+        a.n Diana Putri
+      </small>
+
+      <button
+        onclick="copyRek('1234567890')"
+      >
+        Copy Rekening
+      </button>
+
+    </div>
+
+    <!-- CARD 2 -->
+
+    <div class="gift-card reveal reveal-up">
+
+      <div class="bank-icon reveal reveal-up">
+        <i class="fa-solid fa-wallet"></i>
+      </div>
+
+      <h3>
+        Dana
+      </h3>
+
+      <p id="rekening2">
+        08123456789
+      </p>
+
+      <small>
+        a.n Rizky Pratama
+      </small>
+
+      <button
+        onclick="copyRek('08123456789')"
+      >
+        Copy Nomor
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- QRIS -->
+
+  <div class="qris-box reveal reveal-up">
+
+    <img src="qris.png" alt="QRIS">
+
+  </div>
+
+</section>
+
+<!-- MAPS -->
+
+<section class="maps reveal reveal-up">
+
+  <p class="section-mini reveal reveal-up">
+    OUR LOCATION
+  </p>
+
+  <h2 class="section-title reveal reveal-blur">
+    Wedding Location
+  </h2>
+
+  <div class="maps-box reveal reveal-up">
+
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18..."
+      allowfullscreen=""
+      loading="lazy">
+    </iframe>
+
+  </div>
+
+  <a
+    href="https://maps.app.goo.gl/"
+    target="_blank"
+  >
+    <button>
+      Buka Google Maps
+    </button>
+  </a>
+
+</section>
+<!-- CLOSING -->
+
+<section class="closing reveal reveal-up">
+
+  <div class="closing-content">
+
+    <p class="section-mini reveal reveal-blur">
+      THANK YOU
+    </p>
+
+    <h2 class="section-title reveal reveal-up">
+      See You On Our Big Day
+    </h2>
+
+    <p class="closing-text reveal reveal-up">
+      Merupakan suatu kehormatan dan
+      kebahagiaan bagi kami apabila
+      Bapak/Ibu/Saudara/i berkenan hadir
+      untuk memberikan doa restu.
+    </p>
+
+    <h3>
+      Diana & Rizky
+    </h3>
+
+  </div>
+
+</section>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <p>
+    © 2026 YLW.std
+  </p>
+
+</footer>
+<!-- MUSIC BUTTON -->
+
+<div
+  class="music-button"
+  id="musicButton"
+>
+
+  <i class="fa-solid fa-music"></i>
+
+</div>
+<audio
+  id="bgMusic"
+  loop
+>
+
+  <source
+    src="music.mp3"
+    type="audio/mp3"
+  >
+
+</audio>
+<script>
+
+const openBtn =
+document.getElementById(
+'openInvitation'
+);
+
+const cover =
+document.querySelector(
+'.cover'
+);
+
+const mainContent =
+document.querySelector(
+'.main-content'
+);
+
+const music =
+document.getElementById(
+'bgMusic'
+);
+
+/* LOCK SCROLL */
+
+document.body.style.overflow =
+'hidden';
+
+/* OPEN INVITATION */
+
+openBtn.addEventListener(
+'click',
+
+() => {
+
+  /* PLAY MUSIC */
+
+  music.play();
+
+  /* SHOW CONTENT */
+
+  document.body.style.overflow =
+  'auto';
+
+  mainContent.classList.add(
+  'show-content'
+  );
+
+  /* HIDE COVER */
+
+  cover.classList.add(
+  'hide-cover'
+  );
+
+}
+
+);
+
+
+/* COUNTDOWN */
+
+const targetDate =
+new Date(
+"Dec 20, 2026 08:00:00"
+).getTime();
+
+setInterval(() => {
+
+  const now =
+  new Date().getTime();
+
+  const distance =
+  targetDate - now;
+
+  const days =
+  Math.floor(
+    distance /
+    (1000 * 60 * 60 * 24)
+  );
+
+  const hours =
+  Math.floor(
+    (distance %
+    (1000 * 60 * 60 * 24)) /
+    (1000 * 60 * 60)
+  );
+
+  const minutes =
+  Math.floor(
+    (distance %
+    (1000 * 60 * 60)) /
+    (1000 * 60)
+  );
+
+  const seconds =
+  Math.floor(
+    (distance %
+    (1000 * 60)) /
+    1000
+  );
+
+  document.getElementById(
+  "days"
+  ).innerHTML = days;
+
+  document.getElementById(
+  "hours"
+  ).innerHTML = hours;
+
+  document.getElementById(
+  "minutes"
+  ).innerHTML = minutes;
+
+  document.getElementById(
+  "seconds"
+  ).innerHTML = seconds;
+
+},1000);
+
+
+/* COPY REKENING */
+
+function copyRek(text){
+
+  navigator.clipboard.writeText(text);
+
+  alert("Nomor berhasil disalin!");
+
+}
+
+
+/* MUSIC BUTTON */
+
+const musicBtn =
+document.getElementById(
+'musicButton'
+);
+
+let isPlaying = true;
+
+musicBtn.addEventListener(
+'click',
+
+() => {
+
+  if(isPlaying){
+
+    music.pause();
+
+    isPlaying = false;
+
+  } else {
+
+    music.play();
+
+    isPlaying = true;
+
+  }
+
+}
+
+);
+
+/* =========================
+   REVEAL
+========================= */
+
+const reveals =
+document.querySelectorAll('.reveal');
+
+function revealElements(){
+
+  const windowHeight =
+  window.innerHeight;
+
+  reveals.forEach(item => {
+
+    const rect =
+    item.getBoundingClientRect();
+
+    if(
+      rect.top < windowHeight - 100 &&
+      rect.bottom > 100
+    ){
+
+      item.classList.add('active');
+
+    }else{
+
+      item.classList.remove('active');
+
+    }
+
+  });
+
+}
+
+window.addEventListener(
+'scroll',
+revealElements
+);
+
+window.addEventListener(
+'load',
+revealElements
+);
+
+</script>
+</body>
+
+</html>
